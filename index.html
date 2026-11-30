@@ -428,6 +428,7 @@ const campaignMeta = {
   'KMC - Halloween Workshop':   { type:'Медийная',        kind:'display', budget:20 },
   'Search - Нулевка':           { type:'Поиск',           kind:'search',  budget:50 },
   'Search - Гибрид':            { type:'Поиск',           kind:'search',  budget:50 },
+  'Display - Конкурс Мамино сердце': { type:'Медийная',   kind:'display', budget:null },
 };
 
 const adPeriods = [
@@ -485,12 +486,22 @@ const adPeriods = [
     { name:'Search - Гибрид', impr:1987, clicks:69, cost:724.78, conv:1.00, opt:92.4 },
   ]},
   { start:'2026-11-15', end:'2026-11-25', campaigns:[
-    { name:'Брендовая', impr:1544, clicks:68, cost:925.91, conv:0.00, opt:83.2 },
-    { name:'Основные программы', impr:396, clicks:25, cost:193.43, conv:1.00, opt:83.2 },
+    { name:'Брендовая', impr:1577, clicks:74, cost:1008.13, conv:0.00, opt:83.2 },
+    { name:'Основные программы', impr:405, clicks:29, cost:217.30, conv:1.00, opt:83.2 },
     { name:'GDN - Алгоритм Дубай', impr:97, clicks:21, cost:400.00, conv:2.00, opt:97.4 },
-    { name:'Search - Гибрид', impr:667, clicks:61, cost:288.41, conv:0.00, opt:92.4 },
+    { name:'Search - Гибрид', impr:745, clicks:68, cost:298.37, conv:0.00, opt:92.4 },
+  ]},
+  { start:'2026-11-26', end:'2026-11-29', campaigns:[
+    { name:'Брендовая', impr:539, clicks:28, cost:290.90, conv:0.00, opt:83.2 },
+    { name:'Основные программы', impr:81, clicks:4, cost:49.03, conv:0.00, opt:83.2 },
+    { name:'Search - Гибрид', impr:47, clicks:3, cost:13.62, conv:0.00, opt:92.4 },
+    { name:'Display - Конкурс Мамино сердце', impr:15917, clicks:1188, cost:199.62, conv:0.00, opt:null },
   ]},
 ];
+/* С 15 ноя периоды берутся из Google Ads API (Windsor.ai), полные сутки.
+   Период 15-25 ноя пересчитан по API: скриншот был снят днём 25 ноя и
+   не включал вторую половину суток (Брендовая 925.91 → 1008.13 AED).
+   Конкурс «Мамино сердце» на паузе с 30 ноя (мусорные площадки КМС). */
 /* Период 1-18 окт (был 1-19, сдвинут на день раньше, чтобы не пересекаться со
    следующим периодом 19-26 окт — оба скрина аккаунта накрывают 19 окт, 1 день
    данных не разделить на сутки, пересечение устранено сдвигом границы, а не
