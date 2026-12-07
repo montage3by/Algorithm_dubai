@@ -415,9 +415,9 @@ const toISODate = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getD
 /* Данные Google Ads приходят периодами (скриншоты аккаунта), не посуточно —
    поэтому произвольный период считается суммой ЦЕЛИКОМ входящих в него periods.
    Дни вне periods показываются как "нет данных" в подсказке. */
-/* Бюджеты — текущие дневные по скрину аккаунта на 14 ноя 2026. */
+/* Бюджеты — текущие дневные по API на 7 дек 2026. */
 const campaignMeta = {
-  'Брендовая':                 { type:'Поиск',            kind:'search',  budget:20 },
+  'Брендовая':                 { type:'Поиск',            kind:'search',  budget:30 },
   'Основные программы':        { type:'Поиск',            kind:'search',  budget:20 },
   'Околостоящие запросы':      { type:'Поиск',            kind:'search',  budget:20 },
   'Youtube':  { type:'Performance Max',  kind:'pmax',    budget:100 },
@@ -427,8 +427,9 @@ const campaignMeta = {
   'Youtube shorts':             { type:'Видео',           kind:'video',   budget:null },
   'KMC - Halloween Workshop':   { type:'Медийная',        kind:'display', budget:20 },
   'Search - Нулевка':           { type:'Поиск',           kind:'search',  budget:50 },
-  'Search - Гибрид':            { type:'Поиск',           kind:'search',  budget:50 },
+  'Search - Гибрид':            { type:'Поиск',           kind:'search',  budget:20 },
   'Display - Конкурс Мамино сердце': { type:'Медийная',   kind:'display', budget:null },
+  'Search - Зимний лагерь 2026': { type:'Поиск',          kind:'search',  budget:25 },
 };
 
 const adPeriods = [
@@ -497,7 +498,18 @@ const adPeriods = [
     { name:'Search - Гибрид', impr:47, clicks:3, cost:13.62, conv:0.00, opt:92.4 },
     { name:'Display - Конкурс Мамино сердце', impr:15917, clicks:1188, cost:199.62, conv:0.00, opt:null },
   ]},
+  { start:'2026-11-30', end:'2026-12-06', campaigns:[
+    { name:'Брендовая', impr:721, clicks:32, cost:549.94, conv:1.00, opt:83.2 },
+    { name:'Основные программы', impr:138, clicks:14, cost:162.73, conv:0.50, opt:83.2 },
+    { name:'Search - Гибрид', impr:133, clicks:13, cost:179.07, conv:0.50, opt:92.4 },
+    { name:'GDN - Алгоритм Дубай', impr:130, clicks:6, cost:0.00, conv:0.00, opt:97.4 },
+    { name:'Search - Зимний лагерь 2026', impr:2, clicks:0, cost:0.00, conv:0.00, opt:null },
+  ]},
 ];
+/* 30 ноя - 6 дек: по API, итого 891.74 AED. Первые конверсии нового тега
+   «Заявка с сайта (Тильда)»: 2 дек 1.0 (поделена 0.5/0.5 Основные+Гибрид,
+   совпадает с лидом Karina Kalinina с gclid), 4 дек 1.0 Брендовая — лида с
+   gclid на эту дату в CRM нет (возможно, тег срабатывает на заказ в корзине). */
 /* С 15 ноя периоды берутся из Google Ads API (Windsor.ai), полные сутки.
    Период 15-25 ноя пересчитан по API: скриншот был снят днём 25 ноя и
    не включал вторую половину суток (Брендовая 925.91 → 1008.13 AED).
@@ -697,7 +709,18 @@ const leads = [
   { iso:'2026-11-24T12:36', name:'Наталья', program:'Главная: консультация и диа' },
   { iso:'2026-11-24T17:12', name:'Maksim Gorban', program:'Шахматный турнир (оплата)' },
   { iso:'2026-11-24T18:52', name:'Kuptsova Svetlana', program:'Шахматный турнир (оплата)' },
+  { iso:'2026-12-02T07:00', name:'Karina Kalinina', program:'Пятидневка: консультация' },
+  { iso:'2026-12-06T10:55', name:'Natalia Pochekutova', program:'Лагерь' },
+  { iso:'2026-12-06T12:43', name:'Vera Kasianova', program:'Новогодняя ёлка (оплата)' },
+  { iso:'2026-12-07T08:17', name:'Ilya Subbotin', program:'Новогодняя ёлка (оплата)' },
+  { iso:'2026-12-07T11:12', name:'Рогова Анастасия', program:'Новогодняя ёлка (оплата)' },
+  { iso:'2026-12-07T12:14', name:'Ekaterina', program:'Новогодняя ёлка (оплата)' },
+  { iso:'2026-12-07T13:55', name:'Kirill Uspenskii', program:'Новогодняя ёлка (оплата)' },
 ];
+/* Выгрузка 1-7 дек: Karina 02.12 с gclid (Гибрид, «русская школа дубай»),
+   остальные без меток. Не добавлены (соцсети/email): Anna (DOD), Diakova,
+   Юлия 03.12, Балашова, Абдул (unisender), Inna ×2, Monko (ig), Юлия 07.12 (ig),
+   Vasnev, Gutina. Выгрузки за 25-30 ноя нет. */
 /* Выгрузка 2-8 ноя: не добавлены — Оксана 04.11 (переход из Яндекса, ysclid),
    Adeel 05.11 (utm_source=fb) и 32 заказа Halloween Python 06.11 13:47-23:35 и
    07.11 23:02-23:11 — бот/клик-фрод с КМС-кампании (мусорные площадки и
