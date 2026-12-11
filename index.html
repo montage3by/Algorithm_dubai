@@ -415,10 +415,10 @@ const toISODate = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getD
 /* Данные Google Ads приходят периодами (скриншоты аккаунта), не посуточно —
    поэтому произвольный период считается суммой ЦЕЛИКОМ входящих в него periods.
    Дни вне periods показываются как "нет данных" в подсказке. */
-/* Бюджеты — текущие дневные по API на 7 дек 2026. */
+/* Бюджеты — текущие дневные по API на 11 дек 2026. */
 const campaignMeta = {
   'Брендовая':                 { type:'Поиск',            kind:'search',  budget:30 },
-  'Основные программы':        { type:'Поиск',            kind:'search',  budget:20 },
+  'Основные программы':        { type:'Поиск',            kind:'search',  budget:10 },
   'Околостоящие запросы':      { type:'Поиск',            kind:'search',  budget:20 },
   'Youtube':  { type:'Performance Max',  kind:'pmax',    budget:100 },
   'PMax - день открытых дверей': { type:'Performance Max', kind:'pmax',   budget:320 },
@@ -429,7 +429,7 @@ const campaignMeta = {
   'Search - Нулевка':           { type:'Поиск',           kind:'search',  budget:50 },
   'Search - Гибрид':            { type:'Поиск',           kind:'search',  budget:30 },
   'Display - Конкурс Мамино сердце': { type:'Медийная',   kind:'display', budget:null },
-  'Search - Зимний лагерь 2026': { type:'Поиск',          kind:'search',  budget:25 },
+  'Search - Зимний лагерь 2026': { type:'Поиск',          kind:'search',  budget:40 },
 };
 
 const adPeriods = [
