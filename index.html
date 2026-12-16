@@ -498,28 +498,25 @@ const adPeriods = [
     { name:'Search - Гибрид', impr:47, clicks:3, cost:13.62, conv:0.00, opt:92.4 },
     { name:'Display - Конкурс Мамино сердце', impr:15917, clicks:1188, cost:199.62, conv:0.00, opt:null },
   ]},
-  { start:'2026-11-30', end:'2026-12-06', campaigns:[
-    { name:'Брендовая', impr:721, clicks:32, cost:549.94, conv:1.00, opt:83.2 },
-    { name:'Основные программы', impr:138, clicks:14, cost:162.73, conv:0.50, opt:83.2 },
-    { name:'Search - Гибрид', impr:133, clicks:13, cost:179.07, conv:0.50, opt:92.4 },
-    { name:'GDN - Алгоритм Дубай', impr:130, clicks:6, cost:0.00, conv:0.00, opt:97.4 },
-    { name:'Search - Зимний лагерь 2026', impr:2, clicks:0, cost:0.00, conv:0.00, opt:null },
+  { start:'2026-11-30', end:'2026-11-30', campaigns:[
+    { name:'Брендовая', impr:380, clicks:17, cost:258.62, conv:0.00, opt:83.2 },
+    { name:'Основные программы', impr:3, clicks:2, cost:44.30, conv:0.00, opt:83.2 },
+    { name:'Search - Гибрид', impr:44, clicks:2, cost:39.33, conv:0.00, opt:92.4 },
   ]},
-  { start:'2026-12-07', end:'2026-12-09', campaigns:[
-    { name:'Брендовая', impr:24, clicks:6, cost:36.87, conv:0.00, opt:83.2 },
-    { name:'Основные программы', impr:170, clicks:3, cost:70.31, conv:0.00, opt:83.2 },
-    { name:'Search - Гибрид', impr:81, clicks:4, cost:92.61, conv:0.00, opt:92.4 },
-    { name:'GDN - Алгоритм Дубай', impr:6, clicks:0, cost:0.00, conv:0.00, opt:97.4 },
-    { name:'Search - Зимний лагерь 2026', impr:42, clicks:5, cost:24.85, conv:0.00, opt:null },
-  ]},
-  { start:'2026-12-10', end:'2026-12-13', campaigns:[
-    { name:'Брендовая', impr:39, clicks:8, cost:27.23, conv:1.00, opt:83.2 },
-    { name:'Основные программы', impr:109, clicks:3, cost:54.04, conv:0.00, opt:83.2 },
-    { name:'Search - Гибрид', impr:136, clicks:5, cost:72.47, conv:0.00, opt:92.4 },
-    { name:'GDN - Алгоритм Дубай', impr:10, clicks:3, cost:0.00, conv:0.00, opt:97.4 },
-    { name:'Search - Зимний лагерь 2026', impr:145, clicks:10, cost:111.27, conv:0.00, opt:null },
+  /* 1–16 дек: по кабинету Google Ads на 16.12 (Total: Account 1 210,26 AED, 115 кликов,
+     5 конверсий). Заменяет периоды 30.11–06.12, 07–09.12 и 10–13.12: неделя 30.11–06.12
+     захватывала два месяца и по правилу «период целиком в диапазоне» выпадала и из
+     ноября, и из декабря. 30.11 вынесено отдельным днём по API. */
+  { start:'2026-12-01', end:'2026-12-16', campaigns:[
+    { name:'Брендовая', impr:466, clicks:43, cost:397.08, conv:4.00, opt:83.2 },
+    { name:'Основные программы', impr:444, clicks:20, cost:265.28, conv:0.50, opt:83.2 },
+    { name:'Search - Гибрид', impr:407, clicks:22, cost:365.07, conv:0.50, opt:88.1 },
+    { name:'GDN - Алгоритм Дубай', impr:160, clicks:11, cost:0.00, conv:0.00, opt:97.4 },
+    { name:'Search - Зимний лагерь 2026', impr:251, clicks:19, cost:182.83, conv:0.00, opt:82.6 },
   ]},
 ];
+/* Комментарии ниже к периодам 30.11–06.12 и 07–09.12 устарели: с 16.12 они заменены
+   периодами 30.11 и 01–16.12 по кабинету. */
 /* 7-9 дек: по API, итого 224.64 AED. С 7 дек Брендовая и лагерь на «Максимум
    кликов» (потолки 5 и 8 AED), бюджет Гибрида 30 AED. */
 /* 30 ноя - 6 дек: по API, итого 891.74 AED. Первые конверсии нового тега
