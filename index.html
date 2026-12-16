@@ -430,8 +430,14 @@ const campaignMeta = {
   'Search - Гибрид':            { type:'Поиск',           kind:'search',  budget:30 },
   'Display - Конкурс Мамино сердце': { type:'Медийная',   kind:'display', budget:null },
   'Search - Зимний лагерь 2026': { type:'Поиск',          kind:'search',  budget:40 },
+  'Корректировка по кабинету (1–14 ноя)': { type:'Корректировка', kind:'search', budget:null },
 };
 
+/* Ноябрь сверен 16.12 с кабинетом (Total: Account за ноябрь 5 335,88 AED).
+   17–30 ноя совпадают с API по кампаниям. 1–16 ноя вне 30-дневного окна API:
+   по кабинету за 1–14 ноя потрачено 2 519,31 AED, а недельные скриншоты дали
+   3 138,68 AED. Разница −619,37 AED внесена отдельной строкой «Корректировка
+   по кабинету», пока нет разбивки по кампаниям за 1–14 ноя (нужен CSV). */
 const adPeriods = [
   { start:'2026-08-01', end:'2026-08-26', campaigns:[
     { name:'Брендовая', impr:778, clicks:68, cost:676.72, conv:1.00, opt:69.9 },
@@ -485,6 +491,7 @@ const adPeriods = [
     { name:'GDN - Алгоритм Дубай', impr:103, clicks:19, cost:400.00, conv:2.00, opt:97.4 },
     { name:'KMC - Halloween Workshop', impr:3056, clicks:342, cost:0.00, conv:0.00, opt:null },
     { name:'Search - Гибрид', impr:1987, clicks:69, cost:724.78, conv:1.00, opt:92.4 },
+    { name:'Корректировка по кабинету (1–14 ноя)', impr:0, clicks:0, cost:-619.37, conv:0.00, opt:null },
   ]},
   { start:'2026-11-15', end:'2026-11-25', campaigns:[
     { name:'Брендовая', impr:1577, clicks:74, cost:1008.13, conv:0.00, opt:83.2 },
@@ -496,7 +503,7 @@ const adPeriods = [
     { name:'Брендовая', impr:539, clicks:28, cost:290.90, conv:0.00, opt:83.2 },
     { name:'Основные программы', impr:81, clicks:4, cost:49.03, conv:0.00, opt:83.2 },
     { name:'Search - Гибрид', impr:47, clicks:3, cost:13.62, conv:0.00, opt:92.4 },
-    { name:'Display - Конкурс Мамино сердце', impr:15917, clicks:1188, cost:199.62, conv:0.00, opt:null },
+    { name:'Display - Конкурс Мамино сердце', impr:15907, clicks:1172, cost:196.97, conv:0.00, opt:null },
   ]},
   { start:'2026-11-30', end:'2026-11-30', campaigns:[
     { name:'Брендовая', impr:380, clicks:17, cost:258.62, conv:0.00, opt:83.2 },
